@@ -9,6 +9,7 @@
 ## ✨ Features
 
 - **Terminal-Based UI**: Keyboard-centric interface powered by Lanterna.
+- **Optional REST API**: Run with `--api` to expose the same notes over HTTP (Spring Boot).
 - **Markdown Notes**: Write and view notes stored as plain `.md` files.
 - **File Management**: Create, list, open, edit, and delete notes seamlessly.
 - **Auto-Persisted**: Notes are automatically saved to the `notes/` folder inside the project.
@@ -43,6 +44,17 @@
    java -jar target/noter-1.0.0.jar
    ```
 
+   **REST API mode** (Spring Boot, same `notes/` vault):
+   ```bash
+   java -jar target/noter-1.0.0.jar --api
+   ```
+   Then `http://localhost:8080/api/notes` — endpoints:
+   - `GET /api/notes` — list notes
+   - `POST /api/notes` — create (`{"name": "my-note"}`)
+   - `GET /api/notes/{name}/content` — read
+   - `PUT /api/notes/{name}` — save (`{"content": "..."}`)
+   - `DELETE /api/notes/{name}` — delete
+
 ## 📖 Usage
 
 Once the application is running, use the following keybindings to navigate and control the interface:
@@ -70,7 +82,8 @@ You can manually back up or sync this folder to keep your notes safe.
 
 - **Language**: [Java 17+](https://java.com/)
 - **TUI Framework**: [Lanterna](https://lanterna.migcomponents.com/)
-- **Build Tool**: [Maven](https://maven.apache.org/) (Shade plugin for fat jar)
+- **REST API**: [Spring Boot 3.3](https://spring.io/projects/spring-boot) (optional `--api` mode, embedded Tomcat)
+- **Build Tool**: [Maven](https://maven.apache.org/) (Spring Boot repackage for fat jar)
 
 ## 🤝 Contributing
 
