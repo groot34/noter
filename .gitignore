@@ -1,0 +1,7 @@
+target/
+dependency-reduced-pom.xml
+notes/
+*.class
+.idea/
+*.iml
+.vscode/
